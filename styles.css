@@ -388,3 +388,6 @@ section { padding: 96px 32px; }
   .code .ln { opacity: 1; transform: none; }
 }
 .more-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+.card-art.shot { padding: 0; display: block; background: var(--line); }
+.card-art.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
