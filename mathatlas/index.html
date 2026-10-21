@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Atlas · Pre-Calculus through Python</title>
+<meta name="description" content="A tutoring atlas: every Pre-Calculus unit, the mistakes that keep coming back, practice that targets them, and Python that checks the math.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: oklch(97.5% 0.008 85);
+  --surface: oklch(99.2% 0.004 85);
+  --ink: oklch(24% 0.02 250);
+  --muted: oklch(48% 0.02 250);
+  --line: oklch(89% 0.01 85);
+  --accent: oklch(58% 0.15 35);
+  --accent-soft: oklch(94% 0.03 35);
+  --ok: oklch(55% 0.12 155);
+  --bad: oklch(55% 0.16 25);
+  --code-bg: oklch(22% 0.02 250);
+  --code-ink: oklch(92% 0.01 85);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper: oklch(19% 0.012 250);
+    --surface: oklch(23% 0.014 250);
+    --ink: oklch(93% 0.01 85);
+    --muted: oklch(72% 0.015 250);
+    --line: oklch(32% 0.015 250);
+    --accent: oklch(72% 0.14 40);
+    --accent-soft: oklch(30% 0.05 35);
+    --code-bg: oklch(15% 0.01 250);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:64px 0 32px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(48px,8vw,96px)/1.0 Fraunces,serif;letter-spacing:-.03em;margin:16px 0 16px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{max-width:62ch;font-size:18px;color:var(--muted)}
+.stamp{display:inline-block;transform:rotate(-2deg);border:1.5px solid var(--accent);color:var(--accent);font:600 12px "JetBrains Mono",monospace;padding:4px 10px;border-radius:4px;margin-top:16px}
+nav{position:sticky;top:0;background:color-mix(in oklch,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{font:500 14px "IBM Plex Sans";color:var(--ink);text-decoration:none;white-space:nowrap;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}
+nav a:hover::after{transform:scaleX(1)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font:700 clamp(28px,4vw,40px)/1.1 Fraunces,serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:65ch}
+/* timeline */
+.timeline{position:relative;margin-left:8px;padding-left:32px;border-left:2px solid var(--line)}
+.stop{position:relative;margin-bottom:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;transition:transform .18s ease-out,box-shadow .18s ease-out}
+.stop:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgb(0 0 0 / .06),0 8px 24px rgb(0 0 0 / .06)}
+.stop::before{content:attr(data-n);position:absolute;left:-49px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);color:var(--accent);font:600 13px "JetBrains Mono";display:grid;place-items:center}
+.stop h3{font:600 19px/1.3 Fraunces,serif;margin:0 0 4px}
+.stop p{margin:0;color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:500 12px "JetBrains Mono";background:var(--accent-soft);color:var(--ink);padding:2px 8px;border-radius:999px}
+.tag.code{background:transparent;border:1px solid var(--line)}
+/* traps */
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.trap{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.trap.big{grid-column:span 2}
+@media (max-width:640px){.trap.big{grid-column:auto}}
+.trap b{font:600 17px Fraunces,serif;display:block;margin-bottom:6px}
+.trap .fix{margin-top:8px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+/* practice */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+select,input{font:500 15px "IBM Plex Sans";padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:600 14px "IBM Plex Sans";padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;transition:transform .15s ease-out,filter .15s ease-out}
+button:hover{filter:brightness(1.07)}
+button:active{transform:scale(.97)}
+button.ghost{background:transparent;color:var(--accent)}
+.q{font:500 20px/1.4 Fraunces,serif;margin:20px 0 12px}
+.feedback{min-height:24px;font-weight:600;margin-top:12px}
+.feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
+.score{font:600 13px "JetBrains Mono";color:var(--muted)}
+/* plot */
+.plotgrid{display:grid;grid-template-columns:280px 1fr;gap:24px}
+@media (max-width:760px){.plotgrid{grid-template-columns:1fr}}
+label.sl{display:block;font:500 14px "JetBrains Mono";margin:10px 0 2px}
+input[type=range]{width:100%;padding:0;accent-color:var(--accent)}
+canvas{width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.eq{font:600 18px "JetBrains Mono";color:var(--accent);margin-top:12px}
+/* code */
+.codebox{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:860px){.codebox{grid-template-columns:1fr}}
+textarea{width:100%;min-height:320px;font:14px/1.5 "JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);border:0;border-radius:10px;padding:16px;resize:vertical;tab-size:4}
+pre.out{margin:0;min-height:320px;font:14px/1.5 "JetBrains Mono";background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;white-space:pre-wrap;overflow:auto}
+.ex-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ex-tabs button{background:transparent;color:var(--ink);border-color:var(--line)}
+.ex-tabs button.on{border-color:var(--accent);color:var(--accent)}
+footer{padding:40px 0 64px;color:var(--muted);font-size:14px}
+.note{font-family:Fraunces,serif;font-style:italic;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Tutoring atlas · Pre-Calculus</div>
+    <h1>Math <em>Atlas</em></h1>
+    <p class="lede">Every unit we covered, the mistakes that keep coming back, practice that targets exactly those mistakes, and short Python programs the student writes to check the math. Graphs you can move. Answers the computer can verify.</p>
+    <span class="stamp">7 units · 4 traps tracked · learn the math by coding it</span>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#path">The road so far</a>
+  <a href="#traps">Recurring traps</a>
+  <a href="#practice">Practice generator</a>
+  <a href="#wheel">Ferris wheel lab</a>
+  <a href="#code">Code it</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="path">
+  <h2>The road so far</h2>
+  <p class="sub">Seven study guides, in the order we worked through them. Each one now has a coding exercise attached, so the student checks the math with a program, not only with the answer key.</p>
+  <div class="timeline">
+    <div class="stop" data-n="1"><h3>Piecewise functions</h3><p>Evaluating, graphing, writing equations from graphs, word problems.</p><div class="tags"><span class="tag">quiz review</span><span class="tag code">py: evaluate a piecewise function with if / elif</span></div></div>
+    <div class="stop" data-n="2"><h3>The Road Book: piecewise and limits</h3><p>Key features of graphs, absolute value, limits, continuity, polynomial division, rewritten as a story after the first version was too technical.</p><div class="tags"><span class="tag">test review</span><span class="tag code">py: table of f(x) as x approaches a</span></div></div>
+    <div class="stop" data-n="3"><h3>The Road Book 2: potholes and walls</h3><p>Rational functions: holes versus vertical asymptotes, horizontal and slant asymptotes, limits, rational equations. Practice with answers after every chapter.</p><div class="tags"><span class="tag">rational functions</span><span class="tag code">py: find holes and walls by factoring</span></div></div>
+    <div class="stop" data-n="4"><h3>Unit circle practice exam</h3><p>Fourteen questions, one per worksheet section, with an answer key and short Vietnamese hints.</p><div class="tags"><span class="tag">exam</span><span class="tag code">py: build the unit circle table in a loop</span></div></div>
+    <div class="stop" data-n="5"><h3>The Running Track: quiz corrections</h3><p>Angles, coterminal and reference angles, signs by quadrant, trig ratios from a point, right-triangle trig. Corrections, practice sets, English and Vietnamese vocabulary.</p><div class="tags"><span class="tag">quiz corrections</span><span class="tag code">py: coterminal() and reference_angle()</span></div></div>
+    <div class="stop" data-n="6"><h3>The Ferris Wheel: trig graphs</h3><p>Sine and cosine, the five key points, amplitude, reflection, period, with a page-by-page check of the notes.</p><div class="tags"><span class="tag">graphs</span><span class="tag code">py: list the five key points</span></div></div>
+    <div class="stop" data-n="7"><h3>The Ferris Wheel 2: shifts</h3><p>Vertical and phase shifts, the factor-first trap, y = a sin[b(x − c)] + d, writing equations from words, matching graphs to equations.</p><div class="tags"><span class="tag">transformations</span><span class="tag code">lab: move a, b, c, d and watch the graph</span></div></div>
+  </div>
+</section>
+
+<section id="traps">
+  <h2>Recurring traps</h2>
+  <p class="sub">The mistakes that showed up more than once across quizzes and worksheets. The practice generator below is built around these.</p>
+  <div class="traps">
+    <div class="trap big"><b>The factor-first trap</b>Reading y = sin(2x − π) as a shift of π. The shift is π/2, because you have to factor b out first: sin[2(x − π/2)].<div class="fix">Fix: always rewrite to b(x − c) before naming the shift. The lab below shows it live.</div></div>
+    <div class="trap"><b>Signs by quadrant</b>Losing the sign of cos or tan when the point is in quadrant II or III.<div class="fix">Fix: "All Students Take Calculus", then check with code.</div></div>
+    <div class="trap"><b>Hole or wall?</b>Calling every zero of the denominator a vertical asymptote.<div class="fix">Fix: factor first. A factor that cancels is a hole; one that stays is a wall.</div></div>
+    <div class="trap"><b>S-shape or bowl?</b>Guessing the shape between two vertical asymptotes.<div class="fix">Fix: count x-intercepts between them and test one point.</div></div>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Practice generator</h2>
+  <p class="sub">Fresh questions every time, aimed at the traps above. The computer checks the answer instantly.</p>
+  <div class="panel">
+    <div class="row">
+      <select id="ptype" aria-label="Question type">
+        <option value="cot">Coterminal angle</option>
+        <option value="ref">Reference angle</option>
+        <option value="sign">Sign of a trig ratio</option>
+        <option value="shift">Phase shift (factor-first trap)</option>
+      </select>
+      <button id="newq">New question</button>
+      <span class="score" id="score">0 / 0 correct</span>
+    </div>
+    <div class="q" id="qtext">Pick a type and press New question.</div>
+    <div class="row">
+      <input id="ans" placeholder="Your answer" aria-label="Your answer" autocomplete="off">
+      <button id="check" class="ghost">Check</button>
+    </div>
+    <div class="feedback" id="fb" role="status"></div>
+  </div>
+</section>
+
+<section id="wheel">
+  <h2>Ferris wheel lab</h2>
+  <p class="sub">y = a sin[b(x − c)] + d. Move each slider and watch what it does to the wave. The dashed line is plain sin x for comparison.</p>
+  <div class="plotgrid">
+    <div class="panel">
+      <label class="sl" for="sa">a (amplitude) = <span id="va">1</span></label><input type="range" id="sa" min="-3" max="3" step="0.5" value="1">
+      <label class="sl" for="sb">b (squeeze) = <span id="vb">1</span></label><input type="range" id="sb" min="0.5" max="4" step="0.5" value="1">
+      <label class="sl" for="sc">c (phase shift) = <span id="vc">0</span></label><input type="range" id="sc" min="-3.14" max="3.14" step="0.0785" value="0">
+      <label class="sl" for="sd">d (vertical shift) = <span id="vd">0</span></label><input type="range" id="sd" min="-3" max="3" step="0.5" value="0">
+      <div class="eq" id="eq">y = 1 sin[1(x − 0)] + 0</div>
+      <p style="font-size:14px;color:var(--muted)">Period = 2π / b = <span id="per">6.28</span></p>
+    </div>
+    <canvas id="cv" width="760" height="420" aria-label="Graph of the sine function"></canvas>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Code it</h2>
+  <p class="sub">Real Python, running right here in the browser. Fill in the function, press Run, and the tests tell you what is still wrong. The first run takes a few seconds to load Python.</p>
+  <div class="ex-tabs" id="tabs"></div>
+  <div class="codebox">
+    <textarea id="src" spellcheck="false" aria-label="Python code"></textarea>
+    <pre class="out" id="out">Output appears here.</pre>
+  </div>
+  <div class="row" style="margin-top:12px"><button id="run">Run</button><button id="reset" class="ghost">Reset exercise</button></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p class="note">Learn the math, then teach it to the computer.</p>
+  <p>Math Atlas by Ha Le. Lessons in English and Vietnamese. Built with plain HTML, a canvas plot and Pyodide (Python compiled to WebAssembly).</p>
+</div></footer>
+
+<script>
+// ---------- practice generator ----------
+const R = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const norm = x=>((x%360)+360)%360;
+let cur=null, right=0, total=0;
+const fns=['sin','cos','tan'];
+const gen={
+  cot(){const a=R(-400,700);const k=R(1,2)*(Math.random()<.5?1:-1);return {q:`Give a positive coterminal angle of ${a}° between 0° and 360°.`,ok:v=>Math.abs(Number(v)-norm(a))<1e-9,show:`${norm(a)}°`};},
+  ref(){const a=R(1,359);const n=a;let r=n<=90?n:n<=180?180-n:n<=270?n-180:360-n;if(n%90===0)return gen.ref();return {q:`What is the reference angle of ${a}°?`,ok:v=>Math.abs(Number(v)-r)<1e-9,show:`${r}°`};},
+  sign(){const a=R(1,359);if(a%90===0)return gen.sign();const f=fns[R(0,2)];const q=a<90?1:a<180?2:a<270?3:4;const pos={sin:[1,2],cos:[1,4],tan:[1,3]}[f].includes(q);return {q:`Is ${f}(${a}°) positive or negative? (type + or -)`,ok:v=>v.trim()===(pos?'+':'-'),show:pos?'+ (positive)':'- (negative)'};},
+};
+// phase shift: sin(bx - kπ) = sin[b(x - kπ/b)] -> shift = +k/b ; sin(bx + kπ) -> shift = -k/b
+gen.shift=function(){const b=[2,3,4][R(0,2)];const k=R(1,3);const minus=Math.random()<.5;const sh=(minus?k:-k)/b;const s=(minus?'':'-')+(k%b===0?String(k/b):`${k}/${b}`);return {q:`For y = sin(${b}x ${minus?'−':'+'} ${k}π), what is the phase shift? Answer in multiples of π, like 1/2 or -1/3.`,ok:v=>{const t=v.replace(/π|pi/gi,'').trim();if(!t)return false;const val=t.includes('/')?Number(t.split('/')[0])/Number(t.split('/')[1]):Number(t);return Math.abs(val-sh)<1e-9},show:`${s}π, because ${b}x ${minus?'−':'+'} ${k}π = ${b}(x ${minus?'−':'+'} ${k}π/${b})`};};
+const $=id=>document.getElementById(id);
+$('newq').onclick=()=>{cur=gen[$('ptype').value]();$('qtext').textContent=cur.q;$('ans').value='';$('fb').textContent='';$('fb').className='feedback';$('ans').focus();};
+$('check').onclick=()=>{if(!cur)return;total++;const ok=cur.ok($('ans').value);if(ok)right++;$('fb').textContent=ok?'Correct.':`Not yet. Answer: ${cur.show}`;$('fb').className='feedback '+(ok?'ok':'bad');$('score').textContent=`${right} / ${total} correct`;};
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click();});
+
+// ---------- ferris wheel lab ----------
+const cv=$('cv'),cx=cv.getContext('2d');
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function draw(){
+  const a=+$('sa').value,b=+$('sb').value,c=+$('sc').value,d=+$('sd').value;
+  $('va').textContent=a;$('vb').textContent=b;$('vc').textContent=c.toFixed(2);$('vd').textContent=d;
+  $('eq').textContent=`y = ${a} sin[${b}(x − ${c.toFixed(2)})] + ${d}`;$('per').textContent=(2*Math.PI/b).toFixed(2);
+  const W=cv.width,H=cv.height,xmin=-2*Math.PI,xmax=2*Math.PI,ymin=-5,ymax=5;
+  const X=x=>(x-xmin)/(xmax-xmin)*W,Y=y=>H-(y-ymin)/(ymax-ymin)*H;
+  cx.clearRect(0,0,W,H);cx.strokeStyle=css('--line');cx.lineWidth=1;
+  for(let k=-2;k<=2;k++){cx.beginPath();cx.moveTo(X(k*Math.PI),0);cx.lineTo(X(k*Math.PI),H);cx.stroke();}
+  for(let y=-4;y<=4;y+=2){cx.beginPath();cx.moveTo(0,Y(y));cx.lineTo(W,Y(y));cx.stroke();}
+  cx.strokeStyle=css('--muted');cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(W,Y(0));cx.moveTo(X(0),0);cx.lineTo(X(0),H);cx.stroke();
+  cx.fillStyle=css('--muted');cx.font='12px JetBrains Mono';['-2π','-π','0','π','2π'].forEach((t,i)=>cx.fillText(t,X((i-2)*Math.PI)+4,Y(0)+14));
+  cx.setLineDash([5,5]);cx.strokeStyle=css('--muted');cx.beginPath();for(let i=0;i<=W;i++){const x=xmin+i/W*(xmax-xmin);const y=Math.sin(x);i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();cx.setLineDash([]);
+  cx.strokeStyle=css('--accent');cx.lineWidth=3;cx.beginPath();for(let i=0;i<=W;i++){const x=xmin+i/W*(xmax-xmin);const y=a*Math.sin(b*(x-c))+d;i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();
+}
+['sa','sb','sc','sd'].forEach(id=>$(id).addEventListener('input',draw));draw();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+
+// ---------- code exercises (Pyodide) ----------
+const EX={
+'Coterminal & reference':`# Unit 5, The Running Track
+# 1. coterminal(angle): return the angle between 0 and 359 that has the same terminal side.
+# 2. reference_angle(angle): return the acute angle to the x-axis (0 to 90).
+
+def coterminal(angle):
+    # your code here
+    return angle
+
+def reference_angle(angle):
+    a = coterminal(angle)
+    # your code here
+    return a
+
+# ---- tests (do not edit) ----
+tests = [(coterminal, 400, 40), (coterminal, -30, 330), (coterminal, 720, 0),
+         (reference_angle, 210, 30), (reference_angle, 135, 45), (reference_angle, 300, 60), (reference_angle, -30, 30)]
+passed = 0
+for f, x, want in tests:
+    got = f(x)
+    ok = got == want
+    passed += ok
+    print(("PASS" if ok else "FAIL"), f"{f.__name__}({x}) = {got}, expected {want}")
+print(f"\\n{passed}/{len(tests)} tests passed")
+`,
+'Signs by quadrant':`# Return "+" or "-" for the sign of sin, cos or tan at an angle in degrees.
+# Hint: find the quadrant first. All Students Take Calculus.
+
+def sign(fn, angle):
+    # your code here
+    return "+"
+
+tests = [("sin", 150, "+"), ("cos", 150, "-"), ("tan", 210, "+"), ("sin", 300, "-"), ("cos", 300, "+"), ("tan", 120, "-")]
+passed = 0
+for fn, a, want in tests:
+    got = sign(fn, a)
+    ok = got == want
+    passed += ok
+    print(("PASS" if ok else "FAIL"), f"sign({fn!r}, {a}) = {got}, expected {want}")
+print(f"\\n{passed}/{len(tests)} tests passed")
+`,
+'Phase shift':`# The factor-first trap.
+# y = sin(b*x - k*pi). Return the phase shift as a multiple of pi (a float).
+# Example: sin(2x - pi) -> 0.5, because 2x - pi = 2(x - pi/2).
+
+def phase_shift(b, k):
+    # your code here
+    return k
+
+tests = [(2, 1, 0.5), (3, 1, 1/3), (4, -2, -0.5), (1, 1, 1.0)]
+passed = 0
+for b, k, want in tests:
+    got = phase_shift(b, k)
+    ok = abs(got - want) < 1e-9
+    passed += ok
+    print(("PASS" if ok else "FAIL"), f"phase_shift({b}, {k}) = {got}, expected {want}")
+print(f"\\n{passed}/{len(tests)} tests passed")
+`,
+'Limit table':`# Unit 2, The Road Book. Estimate a limit by computing values close to a.
+# f(x) = (x**2 - 4) / (x - 2) has a hole at x = 2. What does f approach?
+
+def f(x):
+    return (x**2 - 4) / (x - 2)
+
+for h in [0.1, 0.01, 0.001, -0.001, -0.01, -0.1]:
+    x = 2 + h
+    print(f"x = {x:<8} f(x) = {f(x):.6f}")
+# Now change f to (x**2 - 9) / (x - 3) and the 2 to a 3. What changes?
+`
+};
+const tabs=$('tabs');let active=Object.keys(EX)[0];
+function setEx(k){active=k;$('src').value=EX[k];[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===k));$('out').textContent='Output appears here.';}
+Object.keys(EX).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>setEx(k);tabs.appendChild(b);});setEx(active);
+$('reset').onclick=()=>setEx(active);
+$('src').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;}});
+let py=null;
+async function loadPy(){if(py)return py;$('out').textContent='Loading Python (first run only)...';
+  await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+  py=await loadPyodide();return py;}
+$('run').onclick=async()=>{try{const p=await loadPy();let buf='';p.setStdout({batched:s=>buf+=s+'\n'});p.setStderr({batched:s=>buf+=s+'\n'});
+  try{await p.runPythonAsync($('src').value);}catch(e){buf+=String(e).split('\n').slice(-3).join('\n');}
+  $('out').textContent=buf||'(no output)';}catch(e){$('out').textContent='Could not load Python. Check the internet connection.';}};
+</script>
+</body>
+</html>
