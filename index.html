@@ -3,220 +3,147 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ha Le | Engineer and Researcher</title>
-  <meta name="description" content="Ha Le builds production apps and data pipelines, and researches GPU systems and agentic AI performance at UCF.">
+  <title>Ha Le, software engineer in Orlando</title>
+  <meta name="description" content="Ha Le is a software engineer in Orlando. He builds web and mobile apps, the data behind them, and the tools that check them.">
+  <meta name="theme-color" content="#0a1330">
+  <link rel="canonical" href="https://vanthienha199.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vanthienha199.github.io/">
+  <meta property="og:title" content="Ha Le, software engineer in Orlando">
+  <meta property="og:description" content="I build web and mobile apps, the data behind them, and the tools that check them.">
+  <meta property="og:image" content="https://vanthienha199.github.io/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23c2562b'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='30' fill='white'>HL</text></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&amp;family=Nunito:wght@900&amp;family=Plus+Jakarta+Sans:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
+  <script type="module" src="assets/js/site.js"></script>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to the text</a>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
 
-  <header class="nav">
-    <a class="brand" href="#top"><img class="brand-avatar" src="assets/ha.jpg" alt="Ha Le"><span class="brand-text"><span class="brand-name">Ha Le</span><span class="brand-sub">engineer &amp; researcher</span></span></a>
-    <nav aria-label="Main">
-      <a href="#work">work</a>
-      <a href="#projects">projects</a>
-      <a href="#research">research</a>
-      <a href="#contact">contact</a>
-    </nav>
-  </header>
+  <nav class="menu" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#school">School</a>
+    <a href="#contact">Contact</a>
+    <span class="marker" aria-hidden="true"></span>
+  </nav>
 
-  <main id="top">
-    <section class="hero" aria-label="Introduction">
-      <h1 class="sr-only">Ha Le, software engineer and GPU systems researcher</h1>
-      <div class="side side-research" tabindex="0">
-        <div class="side-copy">
-          <p class="side-title serif">ai systems</p>
-          <p>Part-time contractor at Redwood EDA and research assistant at UCF. I build LLM pipelines, and the tools that show where their time and money actually go.</p>
-          <div class="side-more">
-            <div class="more-row"><span class="more-num serif">2</span><span>GPU vendors traced by Chopper, NVIDIA and AMD, on one clock</span></div>
-            <div class="more-links"><a class="more-link" href="#work">Redwood EDA</a><a class="more-link" href="#research">Unary Lab, UCF</a></div>
-          </div>
-        </div>
+  <main id="main">
+    <header class="stop hero" data-stop>
+      <h1>Ha Le</h1>
+      <p class="lead">Software engineer in Orlando. I build web and mobile apps, the data behind them, and the tools that check them.</p>
+      <div class="actions">
+        <a class="button" href="resume/Resume_Ha_Le.pdf" download>Download resume</a>
+        <a href="mailto:halevanthien@gmail.com">halevanthien@gmail.com</a>
       </div>
+      <ul class="plain-links">
+        <li><a href="https://github.com/vanthienha199">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/hale-ucf">LinkedIn</a></li>
+        <li class="label">Open to relocation</li>
+      </ul>
+    </header>
 
-      <div class="portrait" aria-hidden="true">
-        <div class="portrait-half half-left">
-          <img src="assets/ha.jpg" alt="" onerror="this.remove()">
-          <span class="monogram serif">H</span>
-        </div>
-        <div class="portrait-half half-right">
-          <img src="assets/ha.jpg" alt="" onerror="this.remove()">
-          <span class="monogram mono">L</span>
-          <div class="scanlines"></div>
-        </div>
-      </div>
-
-      <div class="side side-engineer" tabindex="0">
-        <div class="side-copy">
-          <p class="side-title mono">&lt;full stack&gt;</p>
-          <p>Full stack developer shipping React Native, Node and data pipelines to real users every week.</p>
-          <div class="side-more">
-<pre class="code"><code><span class="ln"><span class="k">const</span> ha = {</span>
-<span class="ln">  ships: [<span class="s">"React Native"</span>, <span class="s">"Node"</span>, <span class="s">"Next.js"</span>],</span>
-<span class="ln">  data: [<span class="s">"BigQuery"</span>, <span class="s">"PostgreSQL"</span>],</span>
-<span class="ln">};</span></code></pre>
-            <a class="more-link" href="#work">see the work</a>
-          </div>
-        </div>
-      </div>
-
-      <a class="scroll-cue" href="#about" aria-label="Scroll to about">scroll</a>
+    <section class="stop" data-stop id="work" aria-labelledby="vooks">
+      <h2 id="vooks"><span>Vooks, Inc.</span></h2>
+      <p class="role">Software Developer, full-time contract <span class="label">May 2025 to present</span></p>
+      <p class="lead">A streaming app for children. I work on how schools get in, how families get their data removed, and whether the numbers are right.</p>
+      <h3>School access</h3>
+      <p>I designed a seat-based access layer and moved Clever sign-in onto it. The production cutover was in December 2026, and the old flow stays as a fallback. ClassLink SSO (OAuth 2.0, PKCE) is built on the same layer, behind a feature flag.</p>
+      <h3>Privacy requests</h3>
+      <p>I built the pipeline that deletes an account across Klaviyo, PostHog and RevenueCat. It also covers Do Not Sell and cookie consent.</p>
+      <h3>Analytics</h3>
+      <p>BigQuery ETL in SQL and Python reconciles Stripe, RevenueCat, Mux and PostHog, and feeds Looker Studio dashboards. A check runs every night and looks for gaps in five datasets.</p>
+      <h3>Support</h3>
+      <p>Freshdesk tickets are triaged with GitHub Actions and an LLM classifier.</p>
+      <p class="label">8 repositories: React Native, Next.js, Node.js with Koa</p>
     </section>
 
-    <section id="about" class="about reveal">
-      <p class="lede">I'm Ha, a software developer in Orlando with a double major in Computer Science and Economics. By day I build the product and data side of a children's streaming platform. The rest of my time goes to research on how GPUs and AI agents behave under real workloads.</p>
-      <div class="stats">
-        <div class="stat reveal"><span class="stat-num" data-count="8">0</span><span class="stat-label">production repositories I work across</span></div>
-      </div>
-      <a class="pull-quote reveal" href="#kind-words">
-        <span class="pull-text">He surprised me by delivering results in a week that <em>exceeded my expectations for the entire summer.</em></span>
-        <span class="pull-by">
-          <span class="pull-avatar" aria-hidden="true">SH</span>
-          <span><strong>Steve Hoover</strong><small>Founder, Redwood EDA</small></span>
-          <span class="pull-more">3 recommendations</span>
-        </span>
-      </a>
+    <section class="stop" data-stop aria-labelledby="redwood">
+      <h2 id="redwood"><span>Redwood EDA</span></h2>
+      <p class="role">Part-time Contractor <span class="label">Nov 2026 to present</span></p>
+      <p class="role">Open-Source Contributor, mentored by founder Steve Hoover <span class="label">May 2026 to Nov 2026</span></p>
+      <p class="figure">$8.22 <span class="to">became</span> $0.60</p>
+      <p>That is the cost of converting one module, before and after my per-step LLM router. The router tries a cheap model first and escalates only when formal verification fails. I compared 10 models from 6 providers, and 4 of them completed the work.</p>
+      <p>I proved a converted three-module hierarchy equivalent to the original with Yosys EQY, 812 of 812 partitions. I also built the <a href="https://github.com/vanthienha199/conversion-atlas">Conversion Atlas</a> web console, and 28 of my pull requests are merged across 4 open-source repositories.</p>
+      <p class="label">Redwood EDA makes TL-Verilog design tools</p>
     </section>
 
-    <section id="work" class="work">
-      <h2 class="section-title reveal">Where I've worked</h2>
-
-      <article class="job reveal">
-        <div class="job-meta"><span class="mono">May 2025 to now</span></div>
-        <div class="job-body">
-          <h3>Software Developer <span class="at">Vooks</span></h3>
-          <p>Children's streaming platform on iOS, Android and web. I work across eight production repositories in React Native with Expo, Node with Koa, and Next.js.</p>
-          <ul>
-            <li>Built school single sign-on through ClassLink, so districts can give students access without new accounts.</li>
-            <li>Architected a cross-platform recommendation and autoplay engine, and shipped an audio library end to end.</li>
-            <li>Own the analytics platform, including a nightly job that catches gaps across five reporting datasets before anyone sees a wrong number.</li>
-          </ul>
-          <div class="tags"><span>React Native</span><span>Node.js</span><span>PostgreSQL</span><span>BigQuery</span><span>Stripe</span></div>
-        </div>
-      </article>
-
-      <article class="job reveal">
-        <div class="job-meta"><span class="mono">May 2026 to now</span></div>
-        <div class="job-body">
-          <h3>Part-time Contractor <span class="at">Redwood EDA</span></h3>
-          <p>Part-time Contractor, Nov 2026 to present.<br>Open-Source Contributor, mentored by founder Steve Hoover, May 2026 to Nov 2026.</p>
-          <p>An LLM pipeline that converts hardware code between languages, with formal checks on every step.</p>
-          <ul>
-            <li>Built Conversion Atlas, the web console for stepping through every run, diff and model exchange.</li>
-            <li>Replaced a single-model agent loop with a router that tries the cheap model first and escalates only when verification fails.</li>
-          </ul>
-          <div class="tags"><span>Python</span><span>LLM agents</span><span>TypeScript</span><span>Formal verification</span></div>
-        </div>
-      </article>
+    <section class="stop" data-stop aria-labelledby="unary">
+      <h2 id="unary"><span>Unary Lab, UCF</span></h2>
+      <p class="role">GPU Systems Researcher, part-time <span class="label">Feb 2026 to present</span></p>
+      <p class="figure">46K <span class="to">became</span> 1.47M</p>
+      <p>A silent stall was stopping the recording. I traced it to a CUDA 12.2 and CUDA 13 mismatch, and the captured records on the same 60-second run went from about 46 thousand to about 1.47 million.</p>
+      <p>The tool is <a href="https://github.com/vanthienha199/chopper">Chopper</a>, a multi-vendor GPU profiler. I built its NVIDIA backend, with NVML and a CUPTI tracer in C++. I also profiled an LLM coding agent on AMD MI300X and on an 8-GPU MI350X node under SLURM.</p>
     </section>
 
-    <section id="kind-words" class="words">
-      <h2 class="section-title reveal">What people say</h2>
-      <div class="words-grid">
-        <figure class="quote quote-lead reveal">
-          <blockquote>Ha has made significant and valuable contributions to an open-source agentic AI project I am leading this summer related to AI-assisted chip design. He was highly motivated, well-prepared, thorough, and respectful. Then, immediately, he surprised me by delivering results in a week that exceeded my expectations for the entire summer. He communicated his achievements clearly and humbly and willingly worked with other contributors, rising naturally to take on an understated leadership role among them.</blockquote>
-          <figcaption><strong>Steve Hoover</strong><span>Founder, Redwood EDA</span><span class="mono">mentor, 2026</span></figcaption>
-        </figure>
-        <figure class="quote reveal">
-          <blockquote>He's incredibly responsive, highly coachable, and consistently approaches every project with a servant's mindset and a genuine desire to help however he can. One of Ha's greatest strengths is his versatility. He has a diverse skill set, learns quickly, and isn't afraid to tackle new challenges.</blockquote>
-          <figcaption><strong>Joey Jenkins</strong><span>CEO, Vooks</span><span class="mono">worked together, 2026</span></figcaption>
-        </figure>
-        <figure class="quote reveal">
-          <blockquote>Ha worked with me on AI/ML system research, building profiling tools for agentic AI to help understand and improve the system at scale. Ha is a very dedicated researcher, with strong career goals. Great to work with him.</blockquote>
-          <figcaption><strong>Di Wu</strong><span>Assistant Professor, UCF</span><span class="mono">research advisor, 2026</span></figcaption>
-        </figure>
-      </div>
-      <a class="link-arrow reveal" href="https://www.linkedin.com/in/hale-ucf/details/recommendations/" target="_blank" rel="noopener">Read them on LinkedIn</a>
+    <section class="stop" data-stop aria-labelledby="upwork">
+      <h2 id="upwork"><span>Freelance</span></h2>
+      <p class="role">Upwork <span class="label">Oct 2026 to present</span></p>
+      <p class="lead">I took a health-data app from prototype to production on Supabase and Vercel.</p>
+      <ul class="facts">
+        <li>Row-level security on every table</li>
+        <li>MFA and a consent gate</li>
+        <li>Encrypted backups every night</li>
+        <li>395 of 395 tests passing</li>
+        <li>About 105 Playwright scripts</li>
+      </ul>
+      <p class="label">100% Job Success, six 5-star reviews</p>
     </section>
 
-    <section id="projects" class="projects">
-      <h2 class="section-title reveal">Things I've built</h2>
-      <div class="grid">
-        <a class="card reveal" href="https://vanthienha199.github.io/project-ava/" target="_blank" rel="noopener">
-          <div class="card-art shot"><img src="assets/card-ava.webp?v=1" alt="Project Ava dashboard, 18 designs verified, 165 of 165 tests passing" width="1200" height="500" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-kicker mono">verification platform &middot; live</span>
-            <h3>Project Ava</h3>
-            <p>An agent that writes hardware testbenches, fixes itself through simulation, and streams results to a live dashboard.</p>
-          </div>
-        </a>
-        <a class="card reveal" href="https://vanthienha199.github.io/agenttrace/" target="_blank" rel="noopener">
-          <div class="card-art shot"><img src="assets/card-agenttrace.webp?v=1" alt="AgentTrace dashboard with GPU time, idle and token amplification charts" width="1200" height="500" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-kicker mono">profiling dashboard &middot; live</span>
-            <h3>AgentTrace</h3>
-            <p>Timelines of an agentic AI pipeline that found 43% idle time and 3.6x call amplification.</p>
-          </div>
-        </a>
-        <a class="card reveal" href="https://vanthienha199.github.io/thinktank/" target="_blank" rel="noopener">
-          <div class="card-art shot"><img src="assets/card-thinktank.webp?v=1" alt="ThinkTank start screen" width="1200" height="500" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-kicker mono">game with a purpose &middot; live</span>
-            <h3>ThinkTank</h3>
-            <p>A game where players flag wasteful steps in AI reasoning, collecting human judgments for reward models.</p>
-          </div>
-        </a>
-        <a class="card reveal" href="https://vanthienha199.github.io/studio/" target="_blank" rel="noopener">
-          <div class="card-art shot"><img src="assets/card-studio.webp?v=1" alt="Studio page with thirteen sample projects" width="1200" height="500" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-kicker mono">freelance samples &middot; live</span>
-            <h3>Studio</h3>
-            <p>Thirteen working sample projects for small businesses, each with code, tests and a one page case study.</p>
-          </div>
-        </a>
-        <a class="card reveal" href="https://github.com/vanthienha199/conversion-atlas" target="_blank" rel="noopener">
-          <div class="card-art art-atlas" aria-hidden="true"><span class="mono">- module old;<br>+ \TLV new<br>&nbsp;&nbsp;&#10003; equivalent</span></div>
-          <div class="card-body">
-            <span class="card-kicker mono">web console</span>
-            <h3>Conversion Atlas</h3>
-            <p>Step through an LLM code conversion run with inline diffs, a timeline and every model exchange.</p>
-          </div>
-        </a>
-        <a class="card reveal" href="https://github.com/vanthienha199/riscv-tournament" target="_blank" rel="noopener">
-          <div class="card-art art-riscv" aria-hidden="true"><span class="chip"></span></div>
-          <div class="card-body">
-            <span class="card-kicker mono">open-source hardware</span>
-            <h3>RISC-V core</h3>
-            <p>Fewest cells, fewest flops and highest clock of four implementations in the same toolchain.</p>
-          </div>
-        </a>
-      </div>
+    <section class="stop" data-stop id="projects" aria-labelledby="scorer">
+      <h2 id="scorer"><span>Attention Scorer</span></h2>
+      <p class="role">My own chip design <span class="label">Fabrication pending</span></p>
+      <p class="lead">I wrote an attention-scoring accelerator in TL-Verilog. It was accepted onto the Tiny Tapeout SKY 26d shuttle, on SkyWater 130 nm.</p>
+      <p><a href="https://github.com/vanthienha199/tt-attn-scorer">Read the source on GitHub</a></p>
     </section>
 
-    <section id="research" class="research">
-      <div class="research-inner reveal">
-        <h2 class="section-title">Research</h2>
-        <p class="lede">Research assistant at the Unary Lab, University of Central Florida. I build Chopper, a multi-vendor GPU profiler that traces kernels on NVIDIA and AMD hardware and joins CPU and GPU activity onto one clock.</p>
-        <a class="link-arrow" href="https://github.com/vanthienha199/chopper" target="_blank" rel="noopener">Chopper on GitHub</a>
-      </div>
-      <div class="edu reveal">
-        <div><span class="mono">2026</span><p>B.S. Computer Science<br><em>University of Central Florida</em></p></div>
-        <div><span class="mono">2023</span><p>B.A. Economics<br><em>University of South Florida</em></p></div>
-      </div>
+    <section class="stop" data-stop aria-labelledby="more">
+      <h2 id="more"><span>More things I built</span></h2>
+      <ul class="works">
+        <li class="wide"><a href="https://vanthienha199.github.io/project-ava/">Project Ava</a>
+          <p>An agent that writes hardware testbenches, corrects itself through simulation, and streams the results to a live dashboard.</p></li>
+        <li class="wide"><a href="https://vanthienha199.github.io/agenttrace/">AgentTrace</a>
+          <p>Timelines of an agentic AI pipeline. They showed 43% idle time and 3.6x call amplification.</p></li>
+        <li><a href="https://vanthienha199.github.io/thinktank/">ThinkTank</a>
+          <p>A game where players flag wasteful steps in AI reasoning.</p></li>
+        <li><a href="https://vanthienha199.github.io/studio/">Studio</a>
+          <p>Thirteen sample projects for small businesses, each with code, tests and a one-page case study.</p></li>
+        <li><a href="https://github.com/vanthienha199/riscv-tournament">RISC-V core</a>
+          <p>Compared with three other implementations in the same toolchain.</p></li>
+      </ul>
+
+      <h2 id="school" class="second"><span>School and tools</span></h2>
+      <dl class="school">
+        <dt>University of Central Florida <span class="label">May 2026</span></dt>
+        <dd>B.S. Computer Science, GPA 3.52</dd>
+        <dt>University of South Florida <span class="label">August 2023</span></dt>
+        <dd>B.A. Economics</dd>
+      </dl>
+      <ul class="tools">
+        <li>TypeScript, JavaScript, Python, SQL, C/C++</li>
+        <li>React, Next.js, React Native (Expo), Node.js</li>
+        <li>PostgreSQL, BigQuery</li>
+        <li>GitHub Actions, Playwright</li>
+        <li>LLM APIs and model routing</li>
+      </ul>
     </section>
 
-
-    <section id="contact" class="contact reveal">
-      <h2 class="contact-title serif">Let's build something.</h2>
-      <p>I'm open to software engineering roles and always happy to talk about GPUs, agents or product.</p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:halevanthien@gmail.com">halevanthien@gmail.com</a>
-        <a class="btn" href="resume/Resume_Ha_Le.pdf" download>Download resume</a>
-        <a class="btn" href="https://www.linkedin.com/in/hale-ucf/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/vanthienha199" target="_blank" rel="noopener">GitHub</a>
+    <section class="stop last" data-stop id="contact" aria-labelledby="write">
+      <h2 id="write"><span>Write to me</span></h2>
+      <p class="lead">I am looking for a software engineering job. I live in Orlando and I am open to relocation.</p>
+      <p class="mail"><a href="mailto:halevanthien@gmail.com">halevanthien@gmail.com</a></p>
+      <div class="actions">
+        <a class="button" href="resume/Resume_Ha_Le.pdf" download>Download resume</a>
+        <a href="https://github.com/vanthienha199">GitHub</a>
+        <a href="https://www.linkedin.com/in/hale-ucf">LinkedIn</a>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <span>&copy; <span id="year">2026</span> Ha Le</span>
-    <a href="#top">back to top</a>
-  </footer>
-
-  <script src="main.js?v=3"></script>
 </body>
 </html>
