@@ -8,7 +8,7 @@ import { OutputPass } from './../vendor/three/addons/postprocessing/OutputPass.j
 import { std, instances, clamp01, smooth, LAMP, PINK } from './kit.js';
 import { bakeSky, makeStars, makePetals, makeSnow, petal } from './sky.js';
 import { buildRoom } from './room.js';
-import { buildWorks, lantern, threeLanterns, view } from './works.js';
+import { buildWorks, constellation, fourLanterns, lantern, view } from './works.js';
 import { buildProjects } from './projects.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -47,23 +47,24 @@ export async function start(canvas, { still }) {
   const flame = new THREE.PointLight(0xff9a78, 24, 14, 2);
   scene.add(hemi, key, key.target, rim, rim.target, flame);
 
-  // Two arcs of four: the jobs first, then the projects, with the people between them.
-  // Each entry: angle on the arc, height, yaw, pitch and viewing distance.
-  const { phone, router, gpu, table, chip } = buildWorks(time), { film, looks, drawer } = buildProjects(), people = threeLanterns(), lamp = lantern(low);
-  const C1 = V(1.2, 22, -42), C2 = V(1.2, 36, -124), R = 17;
+  // The people first, then the achievements, then two arcs of four: the jobs and the projects.
+  // Each entry: angle on the arc, height, yaw, pitch, viewing distance, and the stops between which it exists.
+  const { phone, router, gpu, table, chip } = buildWorks(time), { film, looks, drawer } = buildProjects(), people = fourLanterns(), blossom = constellation(time), lamp = lantern(low);
+  const C1 = V(1.2, 34, -94), C2 = V(1.2, 48, -172), R = 17;
   const hung = [
-    [phone, C1, -51, -0.5, 0.8, 0.08, 11.8], [router, C1, -17, 2.4, -0.36, 0.12, 16.4], [gpu, C1, 17, -1.8, 0.5, 0.12, 16.4], [table, C1, 51, 1.6, -0.5, 0.08, 13.2],
-    [people, V(1.2, 31, -84), null, 0, 0, 0, 15.5],
-    [film, C2, -51, 0.2, 0.3, 0.02, 16.6], [chip, C2, -17, 2.6, 0.42, -0.5, 13], [looks, C2, 17, -1.6, -0.42, 0.06, 13], [drawer, C2, 51, 1.4, 0.4, 0.04, 14.2],
-  ].map(([w, c, deg, y, yaw, pitch, dist]) => {
+    [people, V(1.2, 14.5, -35), null, 0, 0, 0, 16, 0, 2],
+    [blossom, V(1.2, 24, -62), null, 0, 0, 0, 17, 1, 3],
+    [phone, C1, -51, -0.5, 0.8, 0.08, 11.8, 2, 7], [router, C1, -17, 2.4, -0.36, 0.12, 16.4, 2, 7], [gpu, C1, 17, -1.8, 0.5, 0.12, 16.4, 2, 7], [table, C1, 51, 1.6, -0.5, 0.08, 13.2, 2, 7],
+    [film, C2, -51, 0.2, 0.3, 0.02, 16.6, 6, 12], [chip, C2, -17, 2.6, 0.42, -0.5, 13, 6, 12], [looks, C2, 17, -1.6, -0.42, 0.06, 13, 6, 12], [drawer, C2, 51, 1.4, 0.4, 0.04, 14.2, 6, 12],
+  ].map(([w, c, deg, y, yaw, pitch, dist, from, until]) => {
     const a = THREE.MathUtils.degToRad(deg ?? 0), home = -a, flat = deg === null;
     w.position.set(c.x + Math.sin(a) * R * !flat, c.y + y, c.z - Math.cos(a) * R * !flat);
     w.rotation.set(pitch, home + yaw, 0, 'YXZ');
     scene.add(w);
-    return { w, home, dist };
+    return { w, home, dist, from, until };
   });
   const LAST = hung.length + 2, LOOKBACK = hung.length + 1;      // stop numbers after the hero and the objects
-  lamp.position.set(1.2, 45, -188); scene.add(lamp);
+  lamp.position.set(1.2, 57, -236); scene.add(lamp);
   flame.position.copy(lamp.position).add(V(0.6, 0.2, 1.9));
 
   scene.add(makeStars(low ? 2600 : 6500, time, ratio));
@@ -84,7 +85,7 @@ export async function start(canvas, { still }) {
   const stops = [
     { get: (u) => (tall ? { p: V(1.5, 4.2 + u * 0.5, 17 - u * 2), t: V(1.7, 1.9 + u * 0.5, -1.5) } : { p: V(0.4 + u * 0.5, 3.7 + u * 0.3, 11.6 - u * 1.4), t: V(1.55, 2.0 + u * 0.5, -1.4) }), shift: 0.17 },
     ...hung.map(({ w, home, dist }) => ({
-      shift: w === people ? 0.3 : 0.215,
+      shift: w === people ? 0.31 : w === blossom ? 0.38 : 0.215,
       get: (u) => ({ p: orbit(w.position, home + 0.26 - u * 0.5, 0.1 - u * 0.16, dist * (tall ? (w === phone ? 1.5 : 1.25) : 1) * (1.04 - u * 0.08)), t: w.position.clone() }),
     })),
     { shift: 0.1, get: (u) => ({ p: V(C2.x + 2 - u * 4, C2.y + 1.5 + u * 2, C2.z + (tall ? 28 : 24) + u * 3), t: V(C2.x, C2.y + 0.6, C2.z - 8) }) },
@@ -92,9 +93,10 @@ export async function start(canvas, { still }) {
   ];
   // extra points for the trips that must go around something
   const via = {
-    1: [[V(1.5, 4.3, -3.2), V(1.4, 12, -18)], [V(1.2, 12, -24), V(-5, 20, -40)]],
-    5: [[V(1.5, 27, -52)], [V(2, 28, -78)]],
-    6: [[V(-8, 34, -86), V(-3, 36, -108)], [V(-6, 35, -112), V(-10, 36, -134)]],
+    1: [[V(1.5, 4.3, -3.2), V(1.6, 9, -11)], [V(1.2, 7, -20), V(1.2, 12, -32)]],
+    2: [[V(-6.5, 17, -30)], [V(-3, 21, -52)]],
+    3: [[V(0.4, 27, -62)], [V(-3, 32, -88)]],
+    7: [[V(1.5, 41, -118)], [V(-4, 46, -152)]],
     [LAST]: [[V(C2.x, C2.y + 9, C2.z - 12), V(C2.x + 1, C2.y + 9, C2.z - 36)], [V(C2.x, C2.y + 7, C2.z - 34), lamp.position]],
   };
   const curve = (pts, x) => new THREE.CatmullRomCurve3(pts, false, 'centripetal').getPoint(x);
@@ -161,9 +163,9 @@ export async function start(canvas, { still }) {
     room.visible = p.z > -16;
     if (snow) snow.visible = p.z > -22;
     // the next group grows in once the trip toward it starts, and the one behind is not drawn
-    hung.forEach(({ w }, k) => {
-      const group = k < 4 ? 0 : k === 4 ? 4 : 5, born = group ? grow(group, y) : 1;
-      w.visible = born > 0.01 && leaving <= (k < 4 ? 5 : k === 4 ? 6 : LAST);
+    hung.forEach(({ w, from, until }, k) => {
+      const born = grow(from, y);
+      w.visible = born > 0.01 && leaving <= until;
       if (!w.visible) return;
       w.scale.setScalar(born);
       w.userData.update(time.value, us[k + 1]);

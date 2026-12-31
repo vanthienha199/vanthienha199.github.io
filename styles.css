@@ -40,13 +40,14 @@ body::after { z-index: -3; left: 38%; top: -30%; width: 60%; height: 160%; trans
 #scene { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100vh; height: 100lvh; opacity: 0; transition: opacity .5s var(--out); }
 .scene-on #scene { opacity: 1; }
 .scrim { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(46% 210px at 83% 0, oklch(0.15 0.05 268 / .88), oklch(0.15 0.05 268 / .76) 42%, transparent),
-    linear-gradient(90deg, oklch(0.15 0.05 268 / .95) 0, oklch(0.15 0.05 268 / .9) calc(var(--column) - 8vw), oklch(0.15 0.05 268 / .74) var(--column), transparent calc(var(--column) + 17vw)); }
+  background: linear-gradient(90deg, oklch(0.15 0.05 268 / .95) 0, oklch(0.15 0.05 268 / .9) calc(var(--column) - 8vw), oklch(0.15 0.05 268 / .74) var(--column), transparent calc(var(--column) + 17vw)); }
 
 /* Menu */
 .menu { position: fixed; z-index: 5; top: 24px; right: var(--edge); display: flex; gap: 32px; }
 .menu a { padding: 8px 0; color: var(--text); font-weight: 700; font-size: 15px; text-decoration: none; text-shadow: 0 0 12px var(--night-deep), 0 0 4px var(--night-deep); transition: color .16s var(--out); }
 .menu a:hover, .menu a[aria-current] { color: var(--accent-bright); }
+/* shade above the text, so lines fade out before they reach the menu */
+.menu::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 190px; pointer-events: none; background: radial-gradient(58% 170px at 80% 0, oklch(0.15 0.05 268 / .97) 38%, oklch(0.15 0.05 268 / .8) 58%, transparent); }
 .marker { position: absolute; left: 0; bottom: 2px; width: 1px; height: 3px; background: var(--accent); transform-origin: left; opacity: 0; transition: transform .35s var(--out), opacity .2s var(--out); }
 .skip { position: fixed; z-index: 9; left: 16px; top: -80px; padding: 12px 16px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .skip:focus { top: 16px; }
@@ -110,20 +111,44 @@ blockquote, figure { margin: 0; }
 .pull blockquote::after, .quote blockquote::after, .clients blockquote::after { content: "\201D"; }
 .pull figcaption { margin-top: 12px; font-size: 15px; color: var(--text); }
 .pull figcaption a { display: inline-block; padding-top: 4px; margin-left: 8px; white-space: nowrap; }
-.people { width: min(47rem, 57vw); display: grid; grid-template-columns: 1.12fr 1fr; column-gap: 40px; align-content: center; position: relative; }
-.people::before { content: ""; position: absolute; z-index: -1; inset: 0 -16vw 0 calc(-1 * var(--edge)); background: linear-gradient(90deg, oklch(0.15 0.05 268 / .8) 76%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
-.people > h2, .people > .first, .people > .more, .people > .clients { grid-column: 1 / -1; }
-.quote blockquote { color: var(--text); font-size: 17px; line-height: 1.6; }
-.quote.first { margin: 16px 0 48px; }
-.quote.first blockquote { font-weight: 700; font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.46; }
-.quote.third { margin-top: 56px; }
+.hero .proof { margin-top: 20px; font-size: 13px; line-height: 1.75; color: var(--text); }
+.proof i { font-style: normal; }
+.proof span { white-space: nowrap; }
+.people, .wall { position: relative; }
+.people::before, .wall::before { content: ""; position: absolute; z-index: -1; inset: 0 -16vw 0 calc(-1 * var(--edge)); background: linear-gradient(90deg, oklch(0.15 0.05 268 / .84) 76%, transparent); mask: linear-gradient(transparent, #000 200px, #000 calc(100% - 200px), transparent); }
+.people { width: min(48rem, 58vw); display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 40px; align-content: center; }
+.people > h2, .people > .first, .people > .shifted, .people > .more, .people > .clients { grid-column: 1 / -1; }
+.quote { margin-top: 64px; }
+.quote.first { margin-top: 16px; }
+.quote.shifted { margin-left: 12%; }
+.quote.third { margin-top: 120px; }
+.quote blockquote { margin-top: 14px; font-size: 16.5px; line-height: 1.62; }
+.quote .big { margin-top: 0; font: 900 clamp(1.45rem, 2vw, 1.9rem)/1.2 var(--display); letter-spacing: -.02em; color: var(--text); text-wrap: balance; }
+.quote.first .big { font-size: clamp(2rem, 3.35vw, 3.1rem); line-height: 1.06; letter-spacing: -.028em; }
+.quote.shifted .big { font-size: clamp(1.65rem, 2.45vw, 2.3rem); line-height: 1.12; }
 .quote figcaption { margin-top: 14px; color: var(--text); font-weight: 700; }
-.quote figcaption span { display: block; font-weight: 500; color: var(--text-soft); }
-.quote figcaption .label { font-weight: 400; color: var(--text-label); }
-.more { margin-top: 32px; }
-.clients { margin-top: 56px; max-width: 36rem; }
-.clients blockquote { margin-top: 16px; color: var(--text); }
-.clients blockquote:nth-of-type(2) { margin-left: 40px; }
+.quote figcaption span { font-weight: 500; color: var(--text-soft); }
+.quote figcaption .label { display: block; font-weight: 400; color: var(--text-label); }
+.more { margin-top: 48px; }
+.clients { margin-top: 112px; }
+.clients h3 { margin: 0; font: 900 clamp(2.2rem, 3.6vw, 3.25rem)/1.05 var(--display); letter-spacing: -.03em; }
+.clients p.label { margin-top: 12px; }
+.clients blockquote { margin-top: 32px; max-width: 34rem; font: 900 clamp(1.35rem, 1.8vw, 1.7rem)/1.3 var(--display); letter-spacing: -.015em; color: var(--text); text-wrap: pretty; }
+.clients blockquote:nth-of-type(2) { margin-left: 16%; }
+.clients blockquote:nth-of-type(3) { margin-left: 5%; }
+.clients > p:last-child { margin-top: 32px; }
+
+/* Achievements: one wall, sizes by weight */
+.wall { width: min(60rem, 66vw); }
+.wall ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px 32px; margin-top: 24px; }
+.wall b { display: block; font: 900 clamp(1.7rem, 2.5vw, 2.35rem)/1 var(--display); letter-spacing: -.03em; color: var(--text); white-space: nowrap; }
+.wall i { font: 700 1rem/1 var(--body); letter-spacing: 0; color: var(--text-soft); }
+.wall p { margin-top: 10px; font-size: 15.5px; line-height: 1.5; max-width: 22rem; }
+.wall .a { grid-column: span 7; } .wall .a b { font-size: clamp(4.6rem, 9.6vw, 9rem); line-height: .86; letter-spacing: -.05em; } .wall .a p { font-size: 18px; margin-top: 16px; }
+.wall .b { grid-column: span 5; align-self: end; } .wall .b b { font-size: clamp(2.4rem, 3.9vw, 3.6rem); }
+.wall .c { grid-column: span 6; } .wall .d { grid-column: span 6; } .wall .c b, .wall .d b { font-size: clamp(2.1rem, 3.3vw, 3rem); }
+.wall .e, .wall .f { grid-column: span 4; }
+.wall .g { grid-column: 1 / -1; }
 .portrait { width: 116px; height: 116px; margin-bottom: 24px; border-radius: 28px 28px 28px 6px; object-fit: cover; }
 
 /* One entrance: a heading rises out of its own line */
@@ -139,15 +164,27 @@ blockquote, figure { margin: 0; }
   .stop { width: auto; margin: 0 0 24vh; padding: 88px 24px 72px; min-height: 0; justify-content: flex-start;
     background: linear-gradient(transparent, oklch(0.15 0.05 268 / .86) 72px, oklch(0.15 0.05 268 / .86) calc(100% - 72px), transparent); }
   .stop + .stop { margin-top: 62vh; }
-  .hero { min-height: 100svh; padding-top: 47svh; padding-bottom: 72px; margin-bottom: 0;
+  .hero { min-height: 100svh; padding-top: 45svh; padding-bottom: 72px; margin-bottom: 0;
     background: linear-gradient(transparent 36svh, oklch(0.15 0.05 268 / .9) 50svh, oklch(0.15 0.05 268 / .9) calc(100% - 72px), transparent); }
   .last { min-height: 62vh; }
   .pull { margin-top: 40px; }
   .pull figcaption a { display: inline-block; margin: 8px 0 0; }
-  .people { display: block; width: auto; }
-  .people::before { display: none; }
-  .quote.second, .quote.third { margin-top: 40px; }
-  .clients blockquote:nth-of-type(2) { margin-left: 0; }
+  .hero .proof { margin-top: 14px; }
+  .proof span { display: block; }
+  .proof i, .proof br { display: none; }
+  .menu::before { display: none; }
+  .people, .wall { display: block; width: auto; }
+  .people::before, .wall::before { display: none; }
+  .quote.shifted, .clients blockquote:nth-of-type(n) { margin-left: 0; }
+  .quote, .quote.third { margin-top: 56px; }
+  .clients { margin-top: 80px; }
+  .wall ul { gap: 36px 20px; }
+  .wall .a, .wall .b, .wall .c, .wall .d, .wall .g { grid-column: 1 / -1; }
+  .wall .e, .wall .f { grid-column: span 6; }
+  .wall .e:nth-child(7) { grid-column: 1 / -1; } .wall .f:nth-child(10) { grid-column: 1 / -1; }
+  .wall .a b { font-size: 27vw; }
+  .menu .minor { display: none; }
+  .menu a { font-size: 14px; }
   h2.second { margin-top: 72px; }
 }
 @media (max-width: 400px) { .works { grid-template-columns: 1fr; } .menu { gap: 8px; } }

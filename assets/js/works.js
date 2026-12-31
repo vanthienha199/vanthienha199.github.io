@@ -269,13 +269,35 @@ export function lantern(low) {
   return g;
 }
 
-// Three lanterns for the three people who wrote about him.
-export function threeLanterns() {
+// Four lanterns for the four people who wrote about him.
+export function fourLanterns() {
   const g = new THREE.Group(), one = paperLantern();
-  const all = [[-0.55, 0.9, 0.6, 0.86], [1.75, 2.0, -1.6, 0.66], [1.45, -1.75, 0.5, 0.52]].map(([x, y, z, s], i) => {
+  const all = [[-0.55, 0.9, 0.6, 0.86], [1.75, 2.0, -1.6, 0.66], [1.55, -1.45, 0.5, 0.52], [-0.75, -2.7, -1.2, 0.46]].map(([x, y, z, s], i) => {
     const l = i ? one.clone() : one; l.position.set(x, y, z); l.scale.setScalar(s); g.add(l); return l;
   });
   g.userData.update = (t) => all.forEach((l, i) => { l.rotation.z = Math.sin(t * 0.5 + i * 2.1) * 0.025; l.rotation.y = Math.sin(t * 0.3 + i) * 0.14; });
+  return g;
+}
+
+// Eleven stars joined into a blossom, one for each achievement.
+export function constellation(time) {
+  const g = new THREE.Group(), stars = [], tip = [], dip = [], r = seeded(64);
+  for (let k = 0; k < 5; k++) {
+    const a = Math.PI / 2 + k * Math.PI * 2 / 5, b = a + Math.PI / 5;
+    tip.push(V(Math.cos(a) * 3.3, Math.sin(a) * 3.3, (r() - 0.5) * 1.6)); dip.push(V(Math.cos(b) * 1.55, Math.sin(b) * 1.55, (r() - 0.5) * 1.2));
+  }
+  const heart = V(0, 0, 0.2);
+  const join = (p, q, bend, color, phase) => {
+    const m = p.clone().lerp(q, 0.5); m.addScaledVector(m.clone().normalize(), bend);
+    g.add(lightPath(new THREE.CatmullRomCurve3([p, m, q]), { color, base: 0.34, speed: 0.16, count: 1, radius: 0.014, phase }, time));
+  };
+  for (let k = 0; k < 5; k++) { join(dip[(k + 4) % 5], tip[k], 0.62, PINK, k * 0.2); join(tip[k], dip[k], 0.62, PINK, k * 0.2 + 0.1); join(heart, dip[k], 0, 0x9fc4ff, k * 0.13); }
+  [heart, ...tip, ...dip].forEach((p, i) => {
+    const big = i === 0 ? 1.5 : i < 6 ? 1.15 : 0.8;
+    mesh(new THREE.SphereGeometry(0.062 * big, 16, 12), glow(0xffffff, 2.2), g, p.x, p.y, p.z);
+    stars.push([halo(i % 3 === 1 ? CYAN : 0xffc4da, 1.5 * big, 0.6, g, p.x, p.y, p.z), 1.5 * big]);
+  });
+  g.userData.update = (t, u) => { g.rotation.z = -0.12 + u * 0.24; stars.forEach(([s, k], i) => s.scale.setScalar(k * (0.86 + 0.2 * Math.sin(t * (0.7 + i * 0.07) + i * 1.9)))); };
   return g;
 }
 

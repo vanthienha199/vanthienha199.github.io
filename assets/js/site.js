@@ -18,7 +18,7 @@ const parts = links.map((a) => document.querySelector(a.getAttribute('href')));
 let current = -2;
 function mark() {
   let i = -1;
-  parts.forEach((p, k) => { if (p.getBoundingClientRect().top < innerHeight * 0.5) i = k; });
+  parts.forEach((p, k) => { if (links[k].offsetWidth && p.getBoundingClientRect().top < innerHeight * 0.5) i = k; });
   if (i === current) return;
   current = i;
   links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
