@@ -7,12 +7,13 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const dark = () => std({ color: 0x1a2444, metalness: 0.7, roughness: 0.36 });
 
 // Everything hangs from a thread that fades out upward.
-function thread(parent, y, x = 0) {
+export const view = { value: 900 };           // drawing height in pixels, so threads can fade under the menu
+export function thread(parent, y, x = 0) {
   const g = new THREE.CylinderGeometry(0.012, 0.012, 16, 5, 1, true); g.translate(0, 8, 0);
   const m = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false,
+    transparent: true, depthWrite: false, uniforms: { view },
     vertexShader: 'varying float v; void main(){ v = uv.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: 'varying float v; void main(){ gl_FragColor = vec4(1.,.62,.78,(1.-v)*.7); }',
+    fragmentShader: 'uniform float view; varying float v; void main(){ gl_FragColor = vec4(1.,.62,.78,(1.-v)*.7*(1.-smoothstep(.80,.90,gl_FragCoord.y/view))); }',
   });
   const t = new THREE.Mesh(g, m); t.position.set(x, y, 0); parent.add(t);
   mesh(new THREE.SphereGeometry(0.07, 14, 10), glow(PINK, 1.5), parent, x, y, 0);
@@ -230,7 +231,7 @@ function chip() {
   return g;
 }
 
-export function lantern(low) {
+function paperLantern() {
   const g = new THREE.Group(), pts = [], ribs = 15;
   for (let i = 0; i <= 150; i++) {
     const v = i / 150, y = (v - 0.5) * 3.3, body = Math.pow(Math.sin(Math.PI * (0.13 + v * 0.74)), 0.62);
@@ -256,11 +257,26 @@ export function lantern(low) {
   instances(new THREE.CylinderGeometry(0.011, 0.011, 1.1, 4), std({ color: 0xf0588f, roughness: 0.7 }), strands, tassel);
   halo(LAMP, 9, 0.3, g, 0, 0, -0.4); halo(0xff9ab0, 17, 0.12, g, 0, 0, -0.8);
   thread(g, 1.86);
-  // branches the light catches
-  const a = blossomBranch(41, 6.4, low ? 420 : 900); a.position.set(6.3, 3.1, -1.9); a.rotation.set(0, 0.2, Math.PI + 0.1); g.add(a);
-  const b = blossomBranch(52, 4.6, low ? 260 : 520); b.position.set(5.6, -2.6, -0.8); b.rotation.set(0.2, 0.1, Math.PI - 0.34); g.add(b);
   g.userData.update = (t) => { body.rotation.y = -Math.PI / 2 + Math.sin(t * 0.3) * 0.12; tassel.rotation.z = Math.sin(t * 0.8) * 0.04; };
   return g;
 }
 
-export const buildWorks = (time) => [phone(), router(time), gpu(), table(), chip()];
+export function lantern(low) {
+  const g = paperLantern();
+  // branches the light catches
+  const a = blossomBranch(41, 6.4, low ? 420 : 900); a.position.set(6.3, 3.1, -1.9); a.rotation.set(0, 0.2, Math.PI + 0.1); g.add(a);
+  const b = blossomBranch(52, 4.6, low ? 260 : 520); b.position.set(5.6, -2.6, -0.8); b.rotation.set(0.2, 0.1, Math.PI - 0.34); g.add(b);
+  return g;
+}
+
+// Three lanterns for the three people who wrote about him.
+export function threeLanterns() {
+  const g = new THREE.Group(), one = paperLantern();
+  const all = [[-0.55, 0.9, 0.6, 0.86], [1.75, 2.0, -1.6, 0.66], [1.45, -1.75, 0.5, 0.52]].map(([x, y, z, s], i) => {
+    const l = i ? one.clone() : one; l.position.set(x, y, z); l.scale.setScalar(s); g.add(l); return l;
+  });
+  g.userData.update = (t) => all.forEach((l, i) => { l.rotation.z = Math.sin(t * 0.5 + i * 2.1) * 0.025; l.rotation.y = Math.sin(t * 0.3 + i) * 0.14; });
+  return g;
+}
+
+export const buildWorks = (time) => ({ phone: phone(), router: router(time), gpu: gpu(), table: table(), chip: chip() });

@@ -8,7 +8,8 @@ import { OutputPass } from './../vendor/three/addons/postprocessing/OutputPass.j
 import { std, instances, clamp01, smooth, LAMP, PINK } from './kit.js';
 import { bakeSky, makeStars, makePetals, makeSnow, petal } from './sky.js';
 import { buildRoom } from './room.js';
-import { buildWorks, lantern } from './works.js';
+import { buildWorks, lantern, threeLanterns, view } from './works.js';
+import { buildProjects } from './projects.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
@@ -46,23 +47,23 @@ export async function start(canvas, { still }) {
   const flame = new THREE.PointLight(0xff9a78, 24, 14, 2);
   scene.add(hemi, key, key.target, rim, rim.target, flame);
 
-  // five works on an arc, so the last look back holds all of them
-  const C = V(1.2, 22, -42), R = 17;
-  const works = buildWorks(time), spec = [
-    { a: -68, y: -0.5, yaw: 0.8, pitch: 0.08, dist: 11.8 },
-    { a: -34, y: 2.6, yaw: -0.36, pitch: 0.12, dist: 16.4 },
-    { a: 0, y: -2.2, yaw: 0.5, pitch: 0.12, dist: 16.4 },
-    { a: 34, y: 2.8, yaw: -0.5, pitch: 0.08, dist: 13.2 },
-    { a: 68, y: 0.2, yaw: 0.42, pitch: -0.5, dist: 13 },
-  ];
-  works.forEach((w, i) => {
-    const s = spec[i], a = THREE.MathUtils.degToRad(s.a);
-    w.position.set(C.x + Math.sin(a) * R, C.y + s.y, C.z - Math.cos(a) * R);
-    s.home = -a;                                     // yaw that faces the centre
-    w.rotation.set(s.pitch, s.home + s.yaw, 0, 'YXZ');
+  // Two arcs of four: the jobs first, then the projects, with the people between them.
+  // Each entry: angle on the arc, height, yaw, pitch and viewing distance.
+  const { phone, router, gpu, table, chip } = buildWorks(time), { film, looks, drawer } = buildProjects(), people = threeLanterns(), lamp = lantern(low);
+  const C1 = V(1.2, 22, -42), C2 = V(1.2, 36, -124), R = 17;
+  const hung = [
+    [phone, C1, -51, -0.5, 0.8, 0.08, 11.8], [router, C1, -17, 2.4, -0.36, 0.12, 16.4], [gpu, C1, 17, -1.8, 0.5, 0.12, 16.4], [table, C1, 51, 1.6, -0.5, 0.08, 13.2],
+    [people, V(1.2, 31, -84), null, 0, 0, 0, 15.5],
+    [film, C2, -51, 0.2, 0.3, 0.02, 16.6], [chip, C2, -17, 2.6, 0.42, -0.5, 13], [looks, C2, 17, -1.6, -0.42, 0.06, 13], [drawer, C2, 51, 1.4, 0.4, 0.04, 14.2],
+  ].map(([w, c, deg, y, yaw, pitch, dist]) => {
+    const a = THREE.MathUtils.degToRad(deg ?? 0), home = -a, flat = deg === null;
+    w.position.set(c.x + Math.sin(a) * R * !flat, c.y + y, c.z - Math.cos(a) * R * !flat);
+    w.rotation.set(pitch, home + yaw, 0, 'YXZ');
     scene.add(w);
+    return { w, home, dist };
   });
-  const lamp = lantern(low); lamp.position.set(1.2, 29, -104); scene.add(lamp);
+  const LAST = hung.length + 2, LOOKBACK = hung.length + 1;      // stop numbers after the hero and the objects
+  lamp.position.set(1.2, 45, -188); scene.add(lamp);
   flame.position.copy(lamp.position).add(V(0.6, 0.2, 1.9));
 
   scene.add(makeStars(low ? 2600 : 6500, time, ratio));
@@ -82,14 +83,20 @@ export async function start(canvas, { still }) {
   const orbit = (at, yaw, pitch, d) => V(Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d).add(at);
   const stops = [
     { get: (u) => (tall ? { p: V(1.5, 4.2 + u * 0.5, 17 - u * 2), t: V(1.7, 1.9 + u * 0.5, -1.5) } : { p: V(0.4 + u * 0.5, 3.7 + u * 0.3, 11.6 - u * 1.4), t: V(1.55, 2.0 + u * 0.5, -1.4) }), shift: 0.17 },
-    ...works.map((w, i) => ({
-      shift: 0.215,
-      get: (u) => ({ p: orbit(w.position, spec[i].home + 0.26 - u * 0.5, 0.1 - u * 0.16, spec[i].dist * (tall ? (i === 0 ? 1.5 : 1.25) : 1) * (1.04 - u * 0.08)), t: w.position.clone().add(V(0, i === 0 ? 0.15 : 0, 0)) }),
+    ...hung.map(({ w, home, dist }) => ({
+      shift: w === people ? 0.3 : 0.215,
+      get: (u) => ({ p: orbit(w.position, home + 0.26 - u * 0.5, 0.1 - u * 0.16, dist * (tall ? (w === phone ? 1.5 : 1.25) : 1) * (1.04 - u * 0.08)), t: w.position.clone() }),
     })),
-    { shift: 0.1, get: (u) => ({ p: V(C.x + 2 - u * 4, C.y + 1.5 + u * 2, C.z + (tall ? 28 : 24) + u * 3), t: V(C.x, C.y + 0.6, C.z - 8) }) },
+    { shift: 0.1, get: (u) => ({ p: V(C2.x + 2 - u * 4, C2.y + 1.5 + u * 2, C2.z + (tall ? 28 : 24) + u * 3), t: V(C2.x, C2.y + 0.6, C2.z - 8) }) },
     { shift: 0.2, get: (u) => ({ p: orbit(lamp.position, 0.16 - u * 0.2, -0.1 + u * 0.06, (tall ? 19 : 13) - u), t: lamp.position.clone().add(V(0.3, -0.25, 0)) }) },
   ];
-  const via = { 1: [[V(1.5, 4.3, -3.2), V(1.4, 12, -18)], [V(1.2, 12, -24), V(-5, 20, -40)]], 7: [[V(C.x, C.y + 9, C.z - 12), V(C.x + 1, C.y + 9, C.z - 34)], [V(C.x, C.y + 7, C.z - 34), lamp.position]] };
+  // extra points for the trips that must go around something
+  const via = {
+    1: [[V(1.5, 4.3, -3.2), V(1.4, 12, -18)], [V(1.2, 12, -24), V(-5, 20, -40)]],
+    5: [[V(1.5, 27, -52)], [V(2, 28, -78)]],
+    6: [[V(-8, 34, -86), V(-3, 36, -108)], [V(-6, 35, -112), V(-10, 36, -134)]],
+    [LAST]: [[V(C2.x, C2.y + 9, C2.z - 12), V(C2.x + 1, C2.y + 9, C2.z - 36)], [V(C2.x, C2.y + 7, C2.z - 34), lamp.position]],
+  };
   const curve = (pts, x) => new THREE.CatmullRomCurve3(pts, false, 'centripetal').getPoint(x);
 
   // --- map scroll position to stops ---
@@ -106,30 +113,35 @@ export async function start(canvas, { still }) {
     });
     camera.aspect = W / H; camera.fov = tall ? 50 : 34;
     renderer.setSize(W, H, false);
+    view.value = H * ratio;
     composer?.setPixelRatio(ratio); composer?.setSize(W, H);
   }
   function place(y) {
     let i = marks.length - 1;
     while (i > 0 && y < marks[i][0]) i--;
     const [a, b] = marks[i], next = marks[i + 1];
-    let p, t, shift = stops[i].shift, us = stops.map((_, k) => (k < i ? 1 : 0));
+    let p, t, shift = stops[i].shift, us = stops.map((_, k) => (k < i ? 1 : 0)), leaving = i;
     if (y <= b || !next) {
-      const u = b > a ? clamp01((y - a) / (b - a)) : 0; us[i] = u;
+      const u = b > a ? clamp01((y - a) / (b - a)) : 0; us[i] = tall ? 0.85 + 0.15 * u : u;
       ({ p, t } = stops[i].get(still ? 0.65 : u));
       if (still) us = us.map(() => 0.8);
     } else {
-      us[i] = 1;
+      us[i] = 1; leaving = i + 1;
       const x = smooth((y - b) / Math.max(1, next[0] - b)), A = stops[i].get(1), B = stops[i + 1].get(0), v = via[i + 1];
       if (v) { p = curve([A.p, ...v[0], B.p], x); t = curve([A.t, ...v[1], B.t], x); }
       else { p = A.p.lerp(B.p, x); t = A.t.lerp(B.t, x); p.z += Math.sin(x * Math.PI) * 2.5; }
       shift += (stops[i + 1].shift - shift) * x;
+      if (tall) us[i + 1] = 0.85 * x;               // on phones the object is open before the text covers it
     }
-    return { p, t, shift, us };
+    return { p, t, shift, us, leaving };
   }
+
+  // 0 to 1 during the first part of the trip that leaves stop i
+  const grow = (i, y) => (still ? +(y >= marks[i][1] + 1) : smooth((y - marks[i][1]) / Math.max(1, (marks[i + 1][0] - marks[i][1]) * 0.45)));
 
   const lookM = new THREE.Matrix4(), side = V(), up = V(), back = V(), pointer = { x: 0, y: 0, sx: 0, sy: 0 };
   function draw(y) {
-    const { p, t, shift, us } = place(y), i6 = y - marks[5][1];
+    const { p, t, shift, us, leaving } = place(y);
     camera.position.copy(p);
     camera.lookAt(t);
     camera.translateX(pointer.sx * 0.22); camera.translateY(-pointer.sy * 0.14);
@@ -148,15 +160,21 @@ export async function start(canvas, { still }) {
     scene.backgroundIntensity = 1.25;
     room.visible = p.z > -16;
     if (snow) snow.visible = p.z > -22;
-    lamp.visible = i6 > 0 || (!still && us[7] > 0);
-    works.forEach((w, i) => w.userData.update(time.value, us[i + 1]));
+    // the next group grows in once the trip toward it starts, and the one behind is not drawn
+    hung.forEach(({ w }, k) => {
+      const group = k < 4 ? 0 : k === 4 ? 4 : 5, born = group ? grow(group, y) : 1;
+      w.visible = born > 0.01 && leaving <= (k < 4 ? 5 : k === 4 ? 6 : LAST);
+      if (!w.visible) return;
+      w.scale.setScalar(born);
+      w.userData.update(time.value, us[k + 1]);
+    });
+    const lit = grow(LOOKBACK - 1, y); lamp.visible = lit > 0.01; lamp.scale.setScalar(Math.max(lit, 0.01));
     lamp.userData.update(time.value);
     if (composer) composer.render(); else renderer.render(scene, camera);
   }
 
   measure();
   let y = scrollY, last = 0, lastMove = 0, slow = 0, running = false;
-  works.forEach((w) => w.userData.update(time.value, 0));
   renderer.shadowMap.needsUpdate = true;
   // compile and upload everything before the first visible frame, so the trip never stalls
   if (composer) renderer.setRenderTarget(composer.renderTarget1);

@@ -92,15 +92,39 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-ra
 .works { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 16px; }
 .works li { font-size: 15.5px; line-height: 1.55; }
 .works .wide { grid-column: 1 / -1; font-size: 17px; }
-.works li:last-child { grid-column: 1 / -1; }
-.works a { font-size: 1.1rem; }
+.works a { font-size: 1.1rem; margin-right: 6px; }
 .works .wide a { font: 900 1.7rem/1.2 var(--display); letter-spacing: -.015em; }
+.works li:last-child { grid-column: 1 / -1; }
 .works p { margin-top: 6px; }
 .school dt { color: var(--text); font-weight: 700; margin-top: 16px; }
 .school .label { display: inline-block; margin-left: 8px; font-weight: 400; }
 .tools { margin-top: 32px; font: 400 14px/1.9 var(--mono); color: var(--text-soft); }
 .mail { font-size: clamp(1.45rem, 2.9vw, 2.4rem); letter-spacing: -.02em; margin-top: 32px; }
 .mail a { font-weight: 900; }
+
+/* What people say */
+blockquote, figure { margin: 0; }
+.pull { margin-top: 40px; max-width: 30rem; }
+.pull blockquote { font: 900 clamp(1.4rem, 1.95vw, 1.8rem)/1.24 var(--display); letter-spacing: -.015em; color: var(--text); text-wrap: pretty; }
+.pull blockquote::before, .quote blockquote::before, .clients blockquote::before { content: "\201C"; }
+.pull blockquote::after, .quote blockquote::after, .clients blockquote::after { content: "\201D"; }
+.pull figcaption { margin-top: 12px; font-size: 15px; color: var(--text); }
+.pull figcaption a { display: inline-block; padding-top: 4px; margin-left: 8px; white-space: nowrap; }
+.people { width: min(47rem, 57vw); display: grid; grid-template-columns: 1.12fr 1fr; column-gap: 40px; align-content: center; position: relative; }
+.people::before { content: ""; position: absolute; z-index: -1; inset: 0 -16vw 0 calc(-1 * var(--edge)); background: linear-gradient(90deg, oklch(0.15 0.05 268 / .8) 76%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.people > h2, .people > .first, .people > .more, .people > .clients { grid-column: 1 / -1; }
+.quote blockquote { color: var(--text); font-size: 17px; line-height: 1.6; }
+.quote.first { margin: 16px 0 48px; }
+.quote.first blockquote { font-weight: 700; font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.46; }
+.quote.third { margin-top: 56px; }
+.quote figcaption { margin-top: 14px; color: var(--text); font-weight: 700; }
+.quote figcaption span { display: block; font-weight: 500; color: var(--text-soft); }
+.quote figcaption .label { font-weight: 400; color: var(--text-label); }
+.more { margin-top: 32px; }
+.clients { margin-top: 56px; max-width: 36rem; }
+.clients blockquote { margin-top: 16px; color: var(--text); }
+.clients blockquote:nth-of-type(2) { margin-left: 40px; }
+.portrait { width: 116px; height: 116px; margin-bottom: 24px; border-radius: 28px 28px 28px 6px; object-fit: cover; }
 
 /* One entrance: a heading rises out of its own line */
 .motion h2 { overflow: clip; overflow-clip-margin: .02em; padding-bottom: .16em; margin-bottom: calc(16px - .16em); }
@@ -115,9 +139,15 @@ a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-ra
   .stop { width: auto; margin: 0 0 24vh; padding: 88px 24px 72px; min-height: 0; justify-content: flex-start;
     background: linear-gradient(transparent, oklch(0.15 0.05 268 / .86) 72px, oklch(0.15 0.05 268 / .86) calc(100% - 72px), transparent); }
   .stop + .stop { margin-top: 62vh; }
-  .hero { min-height: 100svh; justify-content: flex-end; padding-bottom: 32px; margin-bottom: 0;
-    background: linear-gradient(transparent 38%, oklch(0.15 0.05 268 / .9) 62%); }
+  .hero { min-height: 100svh; padding-top: 47svh; padding-bottom: 72px; margin-bottom: 0;
+    background: linear-gradient(transparent 36svh, oklch(0.15 0.05 268 / .9) 50svh, oklch(0.15 0.05 268 / .9) calc(100% - 72px), transparent); }
   .last { min-height: 62vh; }
+  .pull { margin-top: 40px; }
+  .pull figcaption a { display: inline-block; margin: 8px 0 0; }
+  .people { display: block; width: auto; }
+  .people::before { display: none; }
+  .quote.second, .quote.third { margin-top: 40px; }
+  .clients blockquote:nth-of-type(2) { margin-left: 0; }
   h2.second { margin-top: 72px; }
 }
 @media (max-width: 400px) { .works { grid-template-columns: 1fr; } .menu { gap: 8px; } }
